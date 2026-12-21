@@ -1970,9 +1970,10 @@ func main() {
 	}
 
 	options := &mailersend.CreateTokenOptions{
-		Name:     "token name",
-		DomainID: domainID,
-		Scopes:   scopes,
+		Name:      "token name",
+		DomainID:  domainID,
+		Scopes:    scopes,
+		ExpiresAt: "2027-01-31", // optional, YYYY-MM-DD; the token works until the end of that day (UTC)
 	}
 
 	newToken, _, err := ms.Token.Create(ctx, options)
