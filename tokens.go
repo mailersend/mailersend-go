@@ -24,18 +24,20 @@ type TokenRoot struct {
 }
 
 type Token struct {
-	ID          string `json:"id,omitempty"`
-	AccessToken string `json:"accessToken,omitempty"`
-	Name        string `json:"name,omitempty"`
-	Status      string `json:"status,omitempty"`
-	CreatedAt   string `json:"created_at,omitempty"`
+	ID          string  `json:"id,omitempty"`
+	AccessToken string  `json:"accessToken,omitempty"`
+	Name        string  `json:"name,omitempty"`
+	Status      string  `json:"status,omitempty"`
+	CreatedAt   string  `json:"created_at,omitempty"`
+	ExpiresAt   *string `json:"expires_at"`
 }
 
 // CreateTokenOptions - modifies the behavior of TokenService.Create Method
 type CreateTokenOptions struct {
-	Name     string   `json:"name"`
-	DomainID string   `json:"domain_id"`
-	Scopes   []string `json:"scopes"`
+	Name      string   `json:"name"`
+	DomainID  string   `json:"domain_id"`
+	Scopes    []string `json:"scopes"`
+	ExpiresAt string   `json:"expires_at,omitempty"`
 }
 
 // UpdateTokenOptions - modifies the behavior of TokenService.Update Method
